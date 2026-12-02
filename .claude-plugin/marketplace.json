@@ -1,0 +1,14 @@
+{
+  "name": "ltb-skill-hub",
+  "owner": {
+    "name": "Let There Be"
+  },
+  "plugins": [
+    {
+      "name": "let-there-be-claude-skills",
+      "source": "./",
+      "description": "Let There Be Science Marketing Engine skills.",
+      "version": "1.6.6"
+    }
+  ]
+}
