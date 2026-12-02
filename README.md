@@ -42,7 +42,8 @@ Listed in the order a client meets them.
 ## Updating the plugin
 
 - Update this README on every release, and ship it inside the plugin zip.
-- Bump `version` in `.claude-plugin/plugin.json` on every release. Check for updates only shows a new version when this number changes.
+- Bump `version` in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` on every release, to the same number. Check for updates only shows a new version when this number changes.
+- `.claude-plugin/` is a hidden folder. Finder hides it, and GitHub's drag-and-drop upload skips it. Before dragging files in, press Cmd+Shift+. in Finder to show it, or edit the two files directly in GitHub. Without `marketplace.json` at `.claude-plugin/marketplace.json`, the repo stops working as a marketplace.
 - `references/template-build.md` is shared by every deck skill and must stay identical in all of them. When you change it, copy it to every skill.
 - `references/copy-craft.md` is shared by `ltb-sales-preview`, `ltb-science-intelligence`, `ltb-lit-review-deck` and `ltb-science-story`. Edit all four together.
 - When a template is replaced, update its link in the table in `template-build.md`, and in any skill that names the template directly.
