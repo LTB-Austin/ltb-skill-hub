@@ -1,59 +1,76 @@
-# AI citation check — baseline and post-launch
+# The baseline AI citation test
 
-The citation check shows what AI assistants say and cite for the brand's key questions, before the content goes live and after. It's sampled, not scored: assistants change answers run to run and version to version, so report rates, not rankings.
+The baseline shows what AI assistants say and cite for the brand's key questions before any content goes live. It's a sampled snapshot, not a score: answers change run to run and version to version, so report rates with their base, never rankings. The same prompt set and conditions are re-run after launch by `ltb-ai-index-build`, so log everything someone would need to repeat it.
 
-## The prompt set
-Build 12–20 prompts from the question bank. Fewer prompts run several times beat many prompts run once.
+## The prompt set (default 16)
 
-| Type | Share | Example | Rule |
+| Type | Count | Example | Rule |
 |---|---|---|---|
-| **Category** | About half | "What actually shortens a cold?" | Never names the brand |
-| **Ingredient** | About a quarter | "Do zinc lozenges work for colds?" | Never names the brand |
-| **Brand** | 2–4 | "Does Cold-EEZE work?" "How does Cold-EEZE work?" | Labeled as brand prompts; reported separately |
-| **Comparison** | 1–2 | "Zinc lozenges vs. nasal spray for a cold" | Category level |
+| **Category** | 8 | "What actually shortens a cold?" | Never names the brand |
+| **Ingredient** | 4 | "Do zinc lozenges work for colds?" | Never names the brand |
+| **Brand** | 3 | "Does Cold-EEZE work?" · "How does Cold-EEZE work?" · "Is Cold-EEZE safe?" | Reported separately |
+| **Comparison** | 1 | "Zinc lozenges vs. nasal spray for a cold" | Category level |
 
-Phrase prompts the way a consumer types or speaks them. The user approves the set at Checkpoint A, and **the same set is used for the post-launch check.**
+Phrase every prompt the way a consumer types or says it. Give each an ID (P01–P16). The user confirms the set at Checkpoint A; after that it doesn't change, because the post-launch check must match it.
 
-## Assistants and runs
-- **Assistants:** ChatGPT, Perplexity, Google AI Overviews (search), Google AI Mode, Gemini, Claude. Add Microsoft Copilot or Amazon Rufus if the client cares about them.
-- **Runs:** 3 per prompt per assistant by default (5 if the client wants more confidence). Each run in a new chat.
-- **Conditions:** a clean, logged-out or dedicated account where possible; memory off; temporary chat where offered; US region. Log every run's conditions in this shape:
+## Assistants, runs and conditions
+- **Six assistants:** ChatGPT, Perplexity, Google AI Overviews (a normal Google search), Google AI Mode, Gemini, Claude. That's 96 runs.
+- **One run per prompt per assistant.** Each in a new chat.
+- **The public's setup:** the free or default model each assistant offers. The user's own signed-in accounts are fine; logged out is fine where the assistant allows it. Claude in an incognito chat on the free default model. US region.
+- **Log the conditions as they actually were**, per assistant and per prompt where they changed (for example, "Gemini signed in from P02 on; P01 logged out"). One line per assistant in the Read me tab:
 
 ```
-assistant=ChatGPT; version="as displayed"; surface=web; session=new-chat; memory=off; temp_chat=yes; login=dedicated; region=US; date=2026-12-10; time=14:03 ET
+ChatGPT: logged out, free model, new chat per prompt, US, Dec 9 2026
 ```
 
-Run them through Claude in Chrome (load its tools in one call, open a fresh tab, and tell the user what account state you see). Never answer a prompt yourself and log it as a run. If Claude is one of the assistants, run it in its web UI in a fresh chat like the others. Don't change account settings beyond memory and temporary chat, and only with the user's OK.
+Never change an account's settings. If a pop-up, consent screen or sign-in wall blocks a run, ask the user to clear it, then continue.
+
+## Running it in a browser
+Use the user's preferred browser tool (Claude in Chrome, or the built-in browser if Chrome isn't connected). Load its skill first. Practical notes from past runs:
+- **Open one tab per assistant** and reuse it with a new chat per prompt. Launch a prompt in one call and collect the answer in a later call, so no single call runs long enough to time out.
+- **Know when an answer is done** before reading it: the stop button is gone and the answer's action buttons (copy, thumbs up) have appeared, or the text length has stopped changing across two polls. Confirm the prompt was actually sent; a second tab can silently fail to send.
+- **ChatGPT logged out** may not label message roles in the page. Read the main content's text and take citations from the source pills and links; read product cards from image alt text.
+- **Google AI Overviews:** search the prompt on google.com; the overview is the smallest block that starts with "AI Overview." Not every search shows one: log "no AI Overview" as a result. **AI Mode** is its own tab (google.com, AI Mode).
+- **Sponsored results are not answers.** Log a brand's sponsored ad or shopping unit separately from an organic mention.
+- **Keep tool output small.** Store each raw answer in a variable or file and print only a one-line summary per run. Dumping full answers into the conversation wastes context.
+- If an answer was read before it finished, re-run that prompt and note it.
 
 ## What to capture per run
 
 | Field | What goes in it |
 |---|---|
-| Run ID, prompt ID, assistant, conditions | As above |
-| Brand named? | Yes / No; and position (first, second…) if products are listed |
-| Competitors named | In order |
-| What it says about the brand | Short paraphrase, plus anything **wrong or outdated** (flag it) |
-| Cited sources | Every URL, with its domain typed as: brand-owned · competitor · health publisher · government/academic · retailer · Reddit/forum · video · reference (e.g. Wikipedia) · other |
-| Brand site cited? | Yes / No; which URL |
-| The claim it leans on | The fact or study the answer rests on, if any |
-| Answer shape | Lists products · gives general advice · refuses or hedges |
+| Prompt ID, assistant | P01–P16, one of the six |
+| AI answer shown | Yes / No (for Google AI Overviews) |
+| Brand named (organic) | Yes / No |
+| Brand image or product card | Yes / No |
+| Brand sponsored ad | Yes / No |
+| Ingredient mentioned | Yes / No (for example, zinc) |
+| Competitor brands named | In order |
+| What it says about the brand | Short paraphrase, plus anything wrong or outdated (flag it) |
+| Sources cited | Every domain or URL, typed: brand-owned · competitor · health publisher · government/academic · health system · retailer · forum · video · reference · other |
+| Brand site cited | Which page |
+| Lead | The answer's first sentence or main claim |
 
-Save the raw answer text with each run.
+Save every raw answer.
 
 ## Metrics
-- **Brand presence:** share of runs naming the brand, by prompt type and assistant.
-- **Brand-site citation rate:** share of runs citing any brand-owned URL.
-- **Source mix:** share of citations by domain type, by assistant.
-- **Top cited pages:** the 10–15 URLs cited most for the category prompts. These go to the cited-source audit.
-- **What the assistants believe:** the facts and studies they lean on, and any errors about the brand.
+- **Brand named**, by prompt type, and by assistant within type: "0 of 48 category answers."
+- **Ingredient mentioned**, by type: shows whether the category is recommended even when the brand isn't.
+- **Brand answers:** what each assistant said when asked about the brand by name, and how many hedged on the evidence.
+- **Brand-site use:** in how many brand answers the brand's own site or label was a source, and which of its pages.
+- **Top sources:** most-cited domains across non-brand answers, and across brand answers. How many non-brand answers cited any brand's own site (the brand's or a competitor's).
+- **Gaps:** wrong facts, outdated claims, missing studies, questions answered from weak pages.
 
-Always write findings with N: "Cold-EEZE was named in 7 of 18 ChatGPT runs of the category prompts (Dec 10, 2026)," never "ChatGPT recommends Cold-EEZE."
-
-## Post-launch
-- Re-run the identical prompt set under the same conditions about 4–6 weeks after the pages are live and confirmed indexed (check the URLs in Google with `site:` or Search Console, and in Bing). Re-run at about 12 weeks if the SOW allows.
-- Log any assistant version changes since the baseline; they can move results on their own.
-- Report the change in each metric, plus **new-page citations**: which of the new FAQs and articles were cited, for which prompts, on which assistants.
-- Be honest. If nothing moved yet, say so, say why it might not have (indexing, refresh cycles, competition), and say what to watch next.
+Write findings with their base and date: "Cold-EEZE was named in 0 of 48 category answers (Dec 9, 2026)."
 
 ## Output
-`<Client>_AI_Citation_Check_<date>.xlsx` with tabs: Question Bank · Prompt Set · Run Log · Coded Runs · Metrics · Top Cited Pages · Brand Errors · Method Log. The post-launch check adds Post-Launch Runs and Change. The Method Log holds everything needed for someone else to repeat it.
+`<Brand>_AI_Baseline_v1.xlsx`, built with the xlsx skill:
+- **Read me:** purpose, date, assistants and conditions, prompt counts, how to read the tabs.
+- **Prompts:** ID, type, prompt.
+- **By type and assistant:** named and ingredient counts per type per assistant, with formula totals.
+- **Headline:** the key rates as formulas over the Runs tab.
+- **Top sources** and **Top sources (brand answers)**: domain, type, count.
+- **Runs:** one row per run with every capture field, Yes/No cells colour-coded.
+- **Findings:** 8–12 numbered findings, each with its base and the slide it feeds.
+
+The post-launch check (in `ltb-ai-index-build`) adds its own runs and a change tab to this workbook.

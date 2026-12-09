@@ -21,11 +21,11 @@ So every page is written as a set of self-contained, question-led, evidence-dens
 | 1 | **Title (H1)** | The consumer's question, in their words, plus what the page delivers. ≤ 65 characters where possible. "Do Zinc Lozenges Work for Colds? What the Research Shows" | Title match to the prompt and sub-queries predicts citation |
 | 2 | **URL** | Natural-language slug from the title: `/science/do-zinc-lozenges-work-for-colds` | Natural-language slugs were cited more often |
 | 3 | **Byline block** | Author and credentials; "Medically reviewed by [name, credentials]"; published date; **last-updated date** | Credibility signals the cited commercial health sites carry; recency checks |
-| 4 | **The short answer** | 50–80 words directly under the byline, in a labeled box ("The short answer"). Opens with a definite answer, names the key study and its number, states the main limit | The top of the page is cited most; it's the chunk built to be lifted |
+| 4 | **The short answer** | 50–80 words directly under the byline, in a labeled box ("The short answer"). Opens with a definite answer, names the key study and its number, states who and when it applies to (population, timing, dose) | The top of the page is cited most; it's the chunk built to be lifted |
 | 5 | **At a glance** (optional) | 3–5 bullets of key facts, each a complete sentence with a number or a named source | Lists are easy to extract; each bullet stands alone |
 | 6 | **Body sections** | 6–10 H2s, each a sub-question someone actually asks, in their words. 120–250 words per section | Question heading → answer paragraph is the most-cited pattern; sections match the sub-queries |
 | 7 | **Evidence table** | "The key studies at a glance": study (author, year, journal) · design · who was studied · N · what was measured · result | Entity-dense, specific and easy to extract; reports endpoints exactly |
-| 8 | **What the research doesn't show** | A section on the limits and the null results | Credibility for a brand page; keeps the net impression honest |
+| 8 | **Using it as studied** | How the studied product was used: dose, timing, who was studied, as the label directs | Keeps every claim inside the evidence, and answers the how-to sub-queries |
 | 9 | **The bottom line** | 2–4 sentences answering the title question. The product appears only through its approved claim, with its qualifier | Closes the loop; the product stays second |
 | 10 | **Related questions** | 3–5 short Q&As under a descriptive H2 ("Common questions about zinc lozenges and colds"), each 40–80 words | Catches adjacent sub-queries; FAQ blocks with descriptive headings correlate with citation |
 | 11 | **References** | Every source, live-linked (PMC, PubMed or DOI first) | Outbound links to primary sources; PMC is the single most-cited domain for health questions |
@@ -57,15 +57,15 @@ Note what it does: the answer in sentence one, the subject named, a number, a na
 | **Answer length** | 40–80 words |
 | **Sentence one** | A definite answer that stands alone and names the product or ingredient ("Yes. Cold-EEZE is…"; "No. Cold-EEZE is not intended to…") |
 | **Sentence two** | The evidence: the study, its design, the number |
-| **Sentence three** (optional) | The limit, or the use direction |
+| **Sentence three** (optional) | The use direction or the condition (when to start, who it's for) |
 | **Link** | "Read the research" to the relevant article |
-| **Count per page** | 4–8. Q&A blocks alone carry less weight in answers than in-depth pages do, so FAQs point to articles for depth |
+| **Count per page** | As the agreed plan sets. Most pages carry 4–8; the hero product's page can run longer. Q&A blocks alone carry less weight in answers than in-depth pages do, so keep answers short and point to the articles for depth |
 
-Every product page should cover, where the evidence allows: how it works; whether it's clinically studied and what was found; when and how to take it; who it's for and who it isn't; and the most common myth, answered with a clear "no."
+Every product page should cover, where the evidence allows: how it works; whether it's clinically studied and what was found; when and how to take it; who it's for and who it isn't; and what it's for, in the label's words (the clear answer to prevention-type questions).
 
 ## Sentence rules (both formats)
 
-**Definite, not hedged, about what was found.** Controlled tests favor confident statements, and compliance needs precise scope. Both are met by being certain about the finding and exact about its limits:
+**Definite, not hedged, about what was found.** Controlled tests favor confident statements, and compliance needs precise scope. Both are met by being certain about the finding and exact about its scope:
 - Write: "A 1996 trial of 100 adults found colds lasted a median of 4.4 days versus 7.6 on placebo."
 - Not: "Some research may possibly suggest zinc could help."
 - Keep the required regulatory qualifiers on product claims ("may help," "supports," the disclaimer). Precision is the hedge.
@@ -84,6 +84,10 @@ Every product page should cover, where the evidence allows: how it works; whethe
 
 **Publisher voice,** not brand voice. No "we believe," no exclamation marks.
 
+**Written for the brand.** These pages exist to win customers. Never publish a section, title or line that argues against the product: no "what the research doesn't show," "the evidence is mixed," "what's still unknown." State what the studies found and the conditions they found it under. Material nulls go in the substantiation line, where MLR sees them.
+
+**Follow the writing rules MLR pre-approved.** They override this spec where the two differ.
+
 ## Article types and title patterns
 Different assistants lean toward different title patterns in vendor data: "What is X" in Google AI Overviews and Gemini, "X vs. Y" in ChatGPT, "How to" in AI Mode and Perplexity. Spread the article set across types so it reaches all of them:
 
@@ -93,7 +97,8 @@ Different assistants lean toward different title patterns in vendor data: "What 
 | **The explainer** | "What is X? / How does X work?" | What Is Ionic Zinc, and Why Does the Formula Matter? |
 | **The comparison** | "X vs. Y: …" | Zinc Lozenges vs. Cold Medicine: What Each One Does |
 | **The how-to** | "How to …" | How to Choose a Zinc Lozenge: What the Studies Looked At |
-| **The myth check** | "Can X …? What the evidence says" | Can Zinc Prevent a Cold? What the Evidence Says |
+| **The safety question** | "Is X safe …?" | Is Cold-EEZE Safe to Take Every Day During a Cold? |
+| **The myth check** | "Why is X …?" / "Is X …?" | Why Is Cold-EEZE Labeled Homeopathic? |
 
 ## Check every piece before handover
 - Does the title match how people ask the question?
@@ -101,7 +106,8 @@ Different assistants lean toward different title patterns in vendor data: "What 
 - Does each section make sense if lifted out by itself?
 - Does every section carry a specific (number, named study, definition)?
 - Is the evidence tier named wherever a study is mentioned?
-- Are the limits and nulls disclosed?
+- Does every claim stay within the label and the studies (population, dose, timing)?
+- Is anything on the page written against the product ("mixed evidence," "still unknown")? Remove it; material nulls go in the substantiation line for MLR.
 - Are the byline, reviewer and last-updated date in place?
 - Would any sentence, read alone, imply a claim the evidence doesn't support?
 - Are the disclaimer and qualifiers in the visible text?

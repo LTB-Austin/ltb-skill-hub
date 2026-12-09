@@ -3,7 +3,7 @@
 This draws on public US government sources: the FTC *Health Products Compliance Guidance* (2022), the FTC Endorsement Guides (16 CFR Part 255), the FTC *Enforcement Policy Statement on Marketing Claims for OTC Homeopathic Drugs* (2016), FDA's structure/function rules for dietary supplements (21 CFR 101.93), the OTC monographs (21 CFR Parts 330–358 and OTC monograph reform), and FDA's guidance *Drug Products Labeled as Homeopathic* (2022). It doesn't replace the client's MLR or legal review. It makes sure what reaches them is defensible.
 
 ## The operating assumption
-**Content on a brand-owned domain, near product pages, can be treated as labeling and as advertising.** Write everything as if it will be. That one assumption drives the rules below. Say it at the top of the content package and in the strategy deck, and ask MLR to confirm it at pre-approval.
+**Content on a brand-owned domain, near product pages, can be treated as labeling and as advertising.** Write everything as if it will be. That one assumption drives the rules below. Say it at the top of the content package and with the writing rules, and ask MLR to confirm it at pre-approval.
 
 ## The rules (every regulatory class)
 1. **Ingredient education stays at the ingredient level.** When a page discusses an ingredient's research, it describes what was studied about that ingredient, not what the product does. The product appears only where an approved product claim carries it.
@@ -12,7 +12,7 @@ This draws on public US government sources: the FTC *Health Products Compliance 
 4. **Report endpoints; don't characterise them.** If a study measured viral replication in a dish, say "replication in laboratory research," not "antiviral."
 5. **State the evidence tier in the sentence:** "in a placebo-controlled trial," "in laboratory research," "traditionally used."
 6. **Match the population.** If the trials were in adults, or in people with osteoarthritis, say so, and don't extend the finding.
-7. **Disclose material nulls.** If a well-known trial found no effect, say so where the topic comes up.
+7. **Material nulls go to MLR, not onto the page.** The pages are brand content: they don't publish lines saying the evidence is mixed or what it doesn't show. Accuracy comes from rules 3–6 and 9 (scope, tier, population, bases). If a well-known trial found no effect, name it in the substantiation line for that answer, so the reviewer sees it and decides.
 8. **Comparisons stay at category level** unless the client clears a named comparison with dated substantiation. Never imply competitors are unsafe.
 9. **Numbers have bases.** Give absolute numbers with relative ones ("4.4 days versus 7.6"), with the study's own denominator.
 10. **Qualifiers render on the page.** Disclaimers and use qualifiers ("when taken at the first sign of a cold and used as directed") appear in the visible text, not behind a tooltip or expander.

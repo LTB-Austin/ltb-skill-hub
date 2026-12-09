@@ -1,100 +1,93 @@
 ---
 name: ltb-ai-index
-description: "Run an AI Index project for Let There Be (formerly Science Index): turn a brand's science into website FAQs and educational articles that AI assistants like ChatGPT, Perplexity, Gemini and Google AI Overviews can find, trust and cite. It researches what consumers ask AI about the product and category, runs a baseline citation check, audits the pages AI cites today, maps questions to the evidence, and plans the FAQs and articles. Then it drafts every piece with a plain answer first, linked studies and substantiation for MLR, and hands the web team an implementation guide with schema markup. It finishes with a post-launch citation check. Use whenever someone mentions an AI Index or Science Index, AI search or AI visibility content, GEO or AEO, FAQs or articles for a brand website meant to be cited by AI, or says \"start the AI Index for [client].\" Do NOT use for share-of-model scoring of a category (ltb-supplement-science-score) or raw literature review (ltb-science-intelligence)."
+description: "Start an AI Index project for Let There Be (formerly Science Index): run the baseline AI citation test, then build the kickoff deck that presents the results and proposes the FAQs, articles and writing rules. It builds a prompt set from what consumers ask, runs it in ChatGPT, Perplexity, Google AI Overviews, AI Mode, Gemini and Claude, codes every answer into a baseline workbook, and turns the findings into a kickoff and working-session deck in which every proposed FAQ and article is tied to something the baseline found. Use whenever someone says \"start the AI Index for [client],\" asks for an AI Index baseline, an AI citation test, AI visibility or GEO/AEO research for a brand, or an AI Index kickoff deck. Once the client agrees the plan, the next step is ltb-ai-index-build (drafting, packaging and the post-launch check). Do NOT use for share-of-model scoring of a category (ltb-supplement-science-score) or raw literature review (ltb-science-intelligence)."
 ---
 
-# LTB AI Index™
+# LTB AI Index™: baseline and kickoff
 
 ## What an AI Index is
 
-Shoppers now ask AI assistants how to manage a cold, which collagen works, whether zinc lozenges do anything. The assistant answers from the sources it finds most credible, and a brand website rarely makes the cut. Often the science behind the product exists, but it isn't on the brand's site in a form an assistant can find, trust and quote.
+Shoppers ask AI assistants how to manage a cold, which collagen works, whether zinc lozenges do anything. The assistant answers from the sources it finds most credible, and a brand website rarely makes the cut. An AI Index puts the brand's science on its own site in a form assistants can find, trust and quote: product-page FAQs and long-form articles, each answering a real question in its first sentence, with the evidence underneath.
 
-An AI Index puts it there: **product-page FAQs and long-form educational articles on the brand's own site, each answering a real consumer question in its first sentence, with the evidence underneath and every statement linked to the study behind it.** It's science first, product second.
+**LTB writes the content and the publishing guide. The client's web team publishes it.** LTB never needs access to the client's site, and nothing in this skill's output should suggest it does.
 
-The accurate version is also the citable version. A page that says "a 1996 placebo-controlled trial in the Annals of Internal Medicine found colds lasted 4.4 days versus 7.6" is both more defensible and more quotable than "clinically proven to work fast."
+## The two skills, in order
 
-**LTB writes the content and the guidance. The client's web team builds the pages.** The skill never touches the client's site.
-
-## The deliverables (standard scope)
-
-| Deliverable | Default scope | Output |
+| Step | Skill | Output |
 |---|---|---|
-| Product-page FAQs | Up to 15, spread across product pages | In the content package (.docx) |
-| Educational articles | Up to 5, long-form | In the content package (.docx) |
-| Citations and substantiation | Every statement | Substantiation lines and live links in the package |
-| Publishing support | Implementation guide plus a working session with the web team | Implementation guide (.docx) with schema markup |
-| AI citation check | Baseline and post-launch | Citation workbook (.xlsx) and readout slides |
-| Strategy deck | For the client's MLR pre-approval of the approach | Built in the LTB Template — General Presentation |
+| 1. Baseline test | **this skill** | Baseline workbook (.xlsx) |
+| 2. Kickoff deck | **this skill** | Kickoff and working-session deck (Slides artifact) |
+| 3. Build and package | `ltb-ai-index-build` | Writing rules for MLR, content package (.docx), implementation guide (.docx) |
+| 4. Post-launch check | `ltb-ai-index-build` | Re-run of the same prompts, readout slides |
 
-Always confirm the scope against the SOW at intake. Counts are "up to," and the plan can use fewer when the evidence or the demand doesn't justify more.
+The baseline runs **before** the kickoff, so the kickoff presents real results and proposals built from them. Nothing is drafted in this skill: the FAQs and articles are proposals until the client agrees them.
+
+## What the baseline usually shows, and why it shapes the plan
+
+Expect this pattern, and test it rather than assume it:
+- **Everyday category questions** ("What shortens a cold?") are answered from neutral sources with nothing to sell: Mayo Clinic, CDC, NIH, health systems, PubMed. Brand sites are rarely cited there, and brand content won't change that.
+- **Questions that name the brand** ("Does Cold-EEZE work?") send assistants to the brand's own site, alongside labels and studies. This is where brand content moves the answer, and it is the moment a shopper is deciding whether to buy.
+- **Narrow ingredient questions** (forms, dose, timing) are often answered from smaller sites, so a well-cited brand page can get into the mix.
+
+So the plan puts its weight on the answers where the brand is named. Present the everyday-question finding as education (why AI cites neutral sources), never as a list of things the client should fix elsewhere.
 
 ## How this skill runs
 
-Three phases, matching the SOW's two months plus the post-launch check. Each phase ends with something the user can hand over. In an unattended run, take the recommendation at each checkpoint and list your choices in the handback.
+In an unattended run, take the recommendation at each checkpoint and list your choices in the handback.
 
 ### Phase 0: Intake
-Read `references/intake.md` and ask what it lists (in one AskUserQuestion call where possible). The essentials:
-- the brand, the products in scope, and each product's page URL and **regulatory class** (OTC drug, homeopathic drug, dietary supplement, cosmetic, device);
-- the science: the Science Intelligence workbook, or the brand's approved claims and studies;
-- the scope: how many FAQs, spread across which products, and how many articles;
-- who the client can name as **author and medical or scientific reviewer**;
-- the web team, the CMS, and the MLR process;
-- tool access: Profound or another AI-visibility tool, Google Search Console, Bing Webmaster Tools.
+Read `references/intake.md`. Get the brand, products and page URLs, regulatory class, the science on file (Science Intelligence workbook or approved claims), the SOW scope and the kickoff date. Ask only what's missing, in one AskUserQuestion call.
 
-If there's no Science Intelligence work and no claims on file, stop and suggest ltb-science-intelligence first.
+### Phase 1: The prompt set
+Build it from what people actually ask (`references/question-research.md`; a light pass is enough at this stage). Default: **16 prompts**: 8 category, 4 ingredient, 3 brand, 1 comparison (`references/citation-check.md`).
 
-### Phase 1: Strategy (month 1)
-1. **What people ask.** Build the question bank from every source in `references/question-research.md`: the AI assistants themselves, Google's related questions and autocomplete, Reddit, Amazon questions and reviews, the brand's customer-service questions, and prompt-volume data if there's an account. Tag each question by intent and demand signal.
-2. **Baseline citation check.** Build the prompt set from the question bank and run it in ChatGPT, Perplexity, Google AI Overviews and AI Mode, Gemini and Claude, following `references/citation-check.md`. Capture whether the brand is named, what the assistants say about it (including anything wrong), and every source they cite.
-3. **Who gets cited, and why.** Take the pages the assistants cite most for the priority questions (competitors, health publishers, government sites) and audit them with `references/cited-source-audit.md`.
-4. **Map questions to evidence.** For each priority question, find the claims and studies that can answer it, and the compliance limit on the answer (`references/compliance-web.md`).
-5. **The content plan.** Score and pick the FAQs and articles with `references/content-plan.md`. For each piece: the question, where it lives, the answer in one line, the evidence, the risk, and the page recommendations.
+**Checkpoint A:** show the 16 prompts by type. The user confirms or swaps.
 
-**Checkpoint A (question bank and prompt set):** show the top questions and the prompt set; the user confirms before the baseline runs.
-**Checkpoint B (content plan):** show the FAQ allocation by product and the article list; the user confirms before the deck.
+### Phase 2: Run the baseline
+Run every prompt once in each of the six assistants, following `references/citation-check.md`: in a browser, on the free or default models the public uses (the user's own signed-in accounts are fine), every run logged with its conditions. Never answer a prompt yourself and log it as a run.
 
-Then build the **strategy deck** (`references/deck-structure.md`, `references/template-build.md`) for the client's pre-approval of the approach, including the writing rules MLR is being asked to sign off on.
+### Phase 3: Read the results
+Code every run, then work out (`references/citation-check.md`, Metrics):
+- how often the brand is named and its ingredient mentioned, by prompt type and assistant;
+- what each assistant says when asked about the brand by name, in short quotes, including anything wrong or outdated;
+- which sources get cited, and where the brand's own site appears (and which of its pages);
+- the gaps: wrong facts, missing studies, unanswered questions, weak brand-site pages assistants still quote.
 
-### Phase 2: Drafting (month 2)
-1. **Write the FAQs and articles** to `references/writing-spec.md`. Articles follow its anatomy: a title in the consumer's words, the byline and reviewer, the short answer at the top, question headings that each open with the answer, an evidence table, the limits, the bottom line, related questions and references. Every passage stands alone, states the evidence tier and carries a specific. Product claims appear only in approved language.
-2. **Substantiate every statement** with `references/substantiation.md`: a substantiation line under each answer and section, a live link to PubMed, PMC or the DOI, and a check that every link opens the paper it claims to.
-3. **Compliance pass.** Run every line through `references/compliance-web.md`. Anything not cleared gets a red review note; anything that blocks publication goes on the blocking list.
-4. **Build the content package** (.docx) to `references/package-structure.md`, using the docx skill if it's available.
-5. **Build the implementation guide** (.docx) for the web team to `references/implementation-guide.md`: placement, page structure, schema markup for every page, author and reviewer pages, crawl and indexing checks, and the working-session agenda.
+Optionally take the most-cited pages apart with `references/cited-source-audit.md`.
 
-Show the user the package before handing it over. If the Google Drive connector is connected, offer to upload both files to the client's project folder as Google Docs, so the client and MLR can comment.
+### Phase 4: Proposals
+Derive the plan from the findings with `references/proposals.md`: the proposed FAQs (each with the baseline finding behind it), the proposed articles, and the writing rules MLR will be asked to pre-approve. Check every proposal against `references/compliance-web.md`.
 
-### Phase 3: Post-launch citation check
-Once the pages are live and indexed, re-run the same prompt set under the same conditions (`references/citation-check.md`). Run it about 4–6 weeks after publishing, and again at about 12 weeks if the SOW allows. Report what changed: brand presence, citations of the new pages, and what the assistants now say. Add the readout slides from `references/deck-structure.md`. Be honest about what moved and what didn't; no one can guarantee a citation.
+**Checkpoint B:** show the FAQs by product and the article list, each with its baseline reason. The user confirms before the deck.
+
+### Phase 5: The baseline workbook
+Build `<Brand>_AI_Baseline_v1.xlsx` (tabs in `references/citation-check.md`, Output) with the xlsx skill. Send it to the user.
+
+### Phase 6: The kickoff deck
+Build it slide by slide from `references/kickoff-deck.md`, in the LTB template (`references/template-build.md`). Send the deck's link.
 
 ## Rules
-- **Science first, product second.** Ingredient education stays at the ingredient level. The product appears only where an approved product claim carries it.
-- **Answer first.** The first sentence of every FAQ answer, article and section answers the question on its own.
-- **Every statement cited.** If a fact has no source, flag it. Don't write around it.
-- **Report endpoints; don't characterise them.** "Replication in laboratory research," not "antiviral activity."
-- **Say the evidence tier in the sentence:** "in a placebo-controlled trial," "in laboratory research," "traditionally used."
-- **Disclose the nulls.** A page that names the trial that found nothing reads as a source, not as copy.
-- **Never guarantee AI citations.** We make the brand's evidence findable, credible and quotable. Whether a given assistant cites it is up to that assistant.
-- **Log every AI run** with the model, version as displayed, date and conditions. Never answer a prompt yourself and log it as a run.
-- Use "videos," never "films." Deck headlines stay on one line.
+- **Every proposal traces to the baseline.** Each FAQ and article carries a one-line reason from the results. If you can't name one, drop it.
+- **Proposals, not copy.** The kickoff shows questions and directions. Drafting happens in `ltb-ai-index-build` after the client agrees.
+- **Brand content, written for the brand.** Never propose pages, titles or lines that argue against the product ("the evidence is mixed," "what's still unknown"). Accuracy comes from claiming only what the label and studies support.
+- **Stay in scope.** No recommendations about retail listings, label databases, earned media or anything else outside the SOW. Context about how AI picks sources is fine as education.
+- **Report with N.** "Named in 0 of 48 category answers (Dec 9, 2026)," never "ChatGPT recommends X."
+- **Never guarantee citations.** We make the evidence findable, credible and quotable; whether an assistant cites it is up to the assistant.
+- Use "videos," never "films." Deck headers stay on one line.
 
 ## Reference files
 
 | File | Read it when |
 |---|---|
-| `references/intake.md` | Phase 0. What to ask, and the defaults. |
-| `references/how-ai-cites.md` | Before planning, and for the strategy deck. The research on how AI assistants find, read and cite pages, with confidence levels and sources. |
-| `references/question-research.md` | Phase 1, step 1. Where to find what people ask, and how to build the question bank. |
-| `references/citation-check.md` | The baseline and the post-launch check. Prompt set, run protocol, capture and metrics. |
-| `references/cited-source-audit.md` | Phase 1, step 3. How to take apart the pages AI cites today. |
-| `references/content-plan.md` | Phase 1, step 5. Scoring, FAQ allocation, article topics and page recommendations. |
-| `references/compliance-web.md` | Steps 4 and 5 of Phase 1, and every line of Phase 2. Brand websites, by regulatory class. |
-| `references/writing-spec.md` | Phase 2. The article and FAQ format, built from the research on how AI assistants retrieve and cite pages. |
-| `references/substantiation.md` | Phase 2. Substantiation lines, link sources and link checks. |
-| `references/package-structure.md` | Phase 2. The content package, section by section. |
-| `references/implementation-guide.md` | Phase 2. The web team's guide, with schema templates. |
-| `references/deck-structure.md` | The strategy deck and the post-launch readout. |
-| `references/template-build.md` | Building either deck in the template. |
+| `references/intake.md` | Phase 0 |
+| `references/question-research.md` | Phase 1 |
+| `references/citation-check.md` | Phases 1–3 and 5: prompt set, run protocol, browser notes, coding, metrics, workbook |
+| `references/cited-source-audit.md` | Phase 3, optional |
+| `references/how-ai-cites.md` | Phase 4 and the deck: the research on how assistants choose sources |
+| `references/proposals.md` | Phase 4: from findings to FAQs, articles and writing rules |
+| `references/compliance-web.md` | Phase 4: what each regulatory class allows |
+| `references/kickoff-deck.md` | Phase 6: the slide-by-slide structure and deck rules |
+| `references/template-build.md` | Phase 6: building in the LTB template |
 
-## Revisions
-Work from the content draft in your working folder. Change the draft first, then rebuild the .docx or the slides. If a change touches a claim, re-run the compliance pass for that piece.
+## Handing over
+Send the workbook and the deck link, list any checkpoint choices made unattended, and name the next step: once the client agrees the FAQs, articles and writing rules at kickoff, run `ltb-ai-index-build`.

@@ -43,9 +43,9 @@ This field moves fast, and much of what's written about it is vendor marketing. 
 - **Mass-produced pages for every query variant.** Google warns against scaled content *(Official)*. Up to 20 strong pieces, not 200 thin ones.
 - **Named author credentials as a proven lift.** Recommended, consistent with what cited health pages show, but no study isolates the effect yet *(Best practice)*. Never invent a byline.
 
-## 6. Beyond the page (recommend; out of the SOW's scope)
-- **YouTube** is the second most-cited health domain overall and is cited much more by Google's AI. A short mechanism video on YouTube, with a full transcript and a link to the article, can reach answers the page can't. *(Vendor data)* This is a natural Science Studio add-on.
-- **Mentions of the brand elsewhere** correlate with AI Overview visibility *(Vendor data: Ahrefs)*. Earned coverage and expert mentions help.
+## 6. Beyond the page (context, not a recommendation)
+- **Everyday health questions are answered from neutral sources.** Assistants favor sources with nothing to sell for general questions, which is why brand sites are rarely cited there and why the AI Index focuses on the answers that name the brand. Present this to clients as education, not as work they should take on.
+- **YouTube** is the second most-cited health domain overall and is cited much more by Google's AI *(Vendor data)*, and **mentions of a brand elsewhere** correlate with AI Overview visibility *(Vendor data: Ahrefs)*. Both sit outside the AI Index. Raise them only if the client asks.
 
 ## What we tell clients
 1. We make the brand's evidence findable, credible and quotable. No one can guarantee a citation.

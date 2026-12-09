@@ -12,7 +12,7 @@ One Word document per client: `<Brand>_AI_Index_Content_Package_v<n>.docx`. It's
 
 ## Sections
 
-1. **Read this first.** The operating assumption (website content treated as labeling and advertising) and the writing rules that follow from it, as bullets. Taken from `compliance-web.md`, adapted to the product's regulatory class.
+1. **Read this first.** The operating assumption (website content treated as labeling and advertising) and the writing rules MLR pre-approved, as bullets, with their approval date.
 2. **How to read this document.** Which text publishes, which is for review, what red notes mean.
 3. **Why the accurate version is also the discoverable version.** One short paragraph for the client team.
 4. **Product-page FAQs,** one heading per product: each question, bold answer, substantiation line, review note.
@@ -22,7 +22,7 @@ One Word document per client: `<Brand>_AI_Index_Content_Package_v<n>.docx`. It's
    - the short answer and the at-a-glance bullets;
    - the question sections, each with its substantiation line and notes;
    - the evidence table;
-   - what the research doesn't show;
+   - using it as studied (dose, timing, who was studied);
    - the bottom line, with the disclaimer;
    - related questions;
    - references (publish, live links).

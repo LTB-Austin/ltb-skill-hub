@@ -7,12 +7,11 @@ The content only works if it answers questions people actually ask. Don't guess.
 | Source | How to read it | What it tells you |
 |---|---|---|
 | **The brand's own customer questions** | Ask the client for customer-service logs, FAQ inbox themes, consumer research, retailer questions | The most real, and the most product-specific. Ask for it at intake |
-| **Prompt-volume data** (Profound Prompt Volumes, or similar AI-visibility tools) | If there's an account, search the category and brand | Estimated volumes of real AI prompts. Panel-based and modeled, so treat numbers as directional |
+| **Prompt-volume data** (Profound Prompt Volumes, or similar AI-visibility tools) | Only if LTB or the client already has an account; don't ask for access | Estimated volumes of real AI prompts. Panel-based and modeled, so treat numbers as directional |
 | **The AI assistants themselves** | In ChatGPT, Perplexity, Gemini and Google AI Mode, ask broad category questions ("how do I get over a cold faster") and record the follow-up questions they suggest and the sub-questions their answers cover | How the assistants break the topic down, which is how they'll search for sources |
 | **Google** | "People also ask" boxes, autocomplete, related searches and AI Overviews for the head terms | Search demand, phrased the way people type it |
 | **Amazon** | Customer questions and answers, and review language, on the brand's and competitors' listings; Rufus suggested questions | Purchase-stage questions: dosing, timing, "does it work," side effects, comparisons |
 | **Reddit and forums** | Search the category on Reddit (and relevant subreddits) | The unfiltered version: skepticism, myths, what people tried |
-| **Search Console** | If the client grants access, the queries that already bring people to the site | What the site already ranks for |
 | **Competitor and publisher FAQs** | The FAQ sections of competitor sites and of health publishers that AI cites | Which questions are already answered well, and which aren't |
 
 Use Claude in Chrome or the built-in browser for the live sources, and web search for the rest. Public pages only; don't sign in to anything except the client's own tools, with the user's permission.
@@ -28,7 +27,7 @@ One row per distinct question, phrased the way a consumer would ask it.
 | Sources | Where it appeared (list every one) |
 | Demand signal | High / Medium / Low, from how many sources it appeared in and any volume data |
 | Product | Which product page it belongs to, if any |
-| Answerable? | Can the evidence answer it? Yes / Partly / No (filled in at the evidence-mapping step) |
+| Answerable? | Can the evidence answer it? Yes / Partly / No (filled in at Phase 4, when the proposals are checked against the science on file) |
 
 Merge near-duplicates and keep the most natural phrasing. Expect 60–150 questions before merging, and 30–60 after.
 
@@ -39,4 +38,4 @@ Merge near-duplicates and keep the most natural phrasing. Expect 60–150 questi
 - **Questions that need a "no."** ("Does it prevent colds?") A clear, compliant "no" gives the assistants an unambiguous answer to quote.
 
 ## Output
-The question bank tab in the citation workbook, and the top 15–25 questions shown at Checkpoint A.
+A short question bank (it can live in the baseline workbook's Prompts tab notes) and the 16 prompts shown at Checkpoint A. At this stage a light pass is enough: the baseline itself shows what the assistants do with these questions.

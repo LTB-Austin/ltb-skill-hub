@@ -10,6 +10,7 @@ Under every FAQ answer and every article section:
 - Name the **design** every time: randomized, double-blind, placebo-controlled; meta-analysis of k trials; systematic review; in vitro; animal; traditional use.
 - Give the **size** and the **result** as the paper reports it.
 - When the wording deliberately stops short of what a source says, or deliberately avoids a source, say why in one sentence. Reviewers trust a document that shows its reasoning.
+- **Material nulls live here.** If a well-known trial on the same question found no effect, name it in this line (design, N, result) so MLR sees it. It doesn't go on the published page.
 - Substantiation lines are for review. They don't publish. The **references** section of each article does publish, with live links.
 
 ## Link sources, in order of preference

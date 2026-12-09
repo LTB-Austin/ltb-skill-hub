@@ -26,6 +26,6 @@ Take the 10–15 pages the baseline shows the assistants citing most for the cat
 1. **The pattern:** what the cited pages have in common (three to five points).
 2. **The gaps:** questions the cited pages answer vaguely or not at all, where the brand's evidence is specific. These are the strongest content opportunities.
 3. **Errors to correct:** wrong or outdated statements about the brand or its ingredients that a well-sourced brand page could correct.
-4. **Page recommendations** that carry into the content plan and the implementation guide.
+4. **Page recommendations** that carry into the proposals, and later into the implementation guide (`ltb-ai-index-build`).
 
-This becomes one or two slides in the strategy deck and a tab in the citation workbook.
+This feeds the Sources and Gaps slides of the kickoff deck and can be a tab in the baseline workbook.
